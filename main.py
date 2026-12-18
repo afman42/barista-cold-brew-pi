@@ -16,6 +16,8 @@ def validate(text):
     ):
         if required not in text:
             raise ValueError("entry is missing required text: %r" % required)
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
 
 
 def main():
